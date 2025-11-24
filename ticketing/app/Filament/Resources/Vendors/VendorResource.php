@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Filament\Resources\Vendors;
+
+use App\Filament\Resources\Vendors\Pages\CreateVendor;
+use App\Filament\Resources\Vendors\Pages\EditVendor;
+use App\Filament\Resources\Vendors\Pages\ListVendors;
+use App\Filament\Resources\Vendors\Schemas\VendorForm;
+use App\Filament\Resources\Vendors\Tables\VendorsTable;
+use App\Models\VendorModel;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+use UnitEnum;
+
+class VendorResource extends Resource
+{
+    protected static ?string $model = VendorModel::class;
+
+    protected static ?string $navigationLabel = 'Vendor Management';
+
+    protected static ?string $modelLabel = 'Data Vendor';
+
+    protected static ?int $navigationSort = 3;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Management';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice;
+
+    public static function form(Schema $schema): Schema
+    {
+        return VendorForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return VendorsTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListVendors::route('/'),
+            'create' => CreateVendor::route('/create'),
+            'edit' => EditVendor::route('/{record}/edit'),
+        ];
+    }
+}
